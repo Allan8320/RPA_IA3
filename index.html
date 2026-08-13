@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPA & Lean Six Sigma — Complete Study Hub</title>
+<style>
+  :root{
+    --blue:#1d4ed8;
+    --blue-dark:#1e3a8a;
+    --orange:#ea580c;
+    --red:#dc2626;
+    --green:#16a34a;
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --ink:#111827;
+    --sub:#4b5563;
+    --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55;
+  }
+  header.top{
+    background:linear-gradient(120deg,var(--blue-dark),var(--blue) 60%,var(--orange));
+    color:#fff; padding:28px 24px 22px; position:sticky; top:0; z-index:50;
+    box-shadow:0 6px 18px rgba(0,0,0,.15);
+  }
+  header.top h1{margin:0 0 4px; font-size:1.6rem; letter-spacing:.3px;}
+  header.top p{margin:0; opacity:.9; font-size:.95rem;}
+  nav.tabs{
+    display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;
+  }
+  nav.tabs button{
+    background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.4);
+    color:#fff; padding:10px 18px; border-radius:999px; cursor:pointer;
+    font-weight:600; font-size:.92rem; transition:.2s;
+  }
+  nav.tabs button.active{background:#fff; color:var(--blue-dark);}
+  nav.tabs button:hover{background:rgba(255,255,255,.3);}
+  main{max-width:1100px; margin:0 auto; padding:28px 20px 80px;}
+  .view{display:none;}
+  .view.active{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ---------- STUDY GUIDE ---------- */
+  .toc{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 22px; margin-bottom:26px; box-shadow:0 2px 10px rgba(0,0,0,.04);
+  }
+  .toc h3{margin:0 0 10px; color:var(--blue-dark);}
+  .toc-links{display:flex; flex-wrap:wrap; gap:8px;}
+  .toc-links a{
+    text-decoration:none; background:#eef2ff; color:var(--blue-dark);
+    padding:6px 12px; border-radius:8px; font-size:.85rem; font-weight:600;
+  }
+  .toc-links a:hover{background:#dbeafe;}
+
+  section.topic{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:26px 28px; margin-bottom:22px; box-shadow:0 2px 10px rgba(0,0,0,.04);
+    scroll-margin-top:190px;
+  }
+  section.topic h2{
+    margin:0 0 6px; font-size:1.35rem; color:var(--blue-dark);
+    border-left:6px solid var(--orange); padding-left:12px;
+  }
+  section.topic .kicker{
+    color:var(--orange); font-weight:700; font-size:.78rem; text-transform:uppercase;
+    letter-spacing:.6px; margin-bottom:6px; padding-left:18px;
+  }
+  section.topic .body{margin-top:14px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;}
+  @media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+  .card-mini{
+    background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:14px 16px;
+  }
+  .card-mini h4{margin:0 0 6px; color:var(--blue); font-size:1rem;}
+  .card-mini p{margin:0; font-size:.9rem; color:var(--sub);}
+
+  .stat-row{display:flex; flex-wrap:wrap; gap:14px; margin:14px 0;}
+  .stat-box{
+    background:linear-gradient(135deg,#eff6ff,#e0e7ff); border-radius:14px;
+    padding:16px 20px; flex:1; min-width:140px; text-align:center;
+    border:1px solid #c7d2fe;
+  }
+  .stat-box .num{font-size:1.7rem; font-weight:800; color:var(--blue-dark);}
+  .stat-box .lbl{font-size:.78rem; color:var(--sub); margin-top:4px;}
+
+  ul.clean{margin:8px 0; padding-left:20px;}
+  ul.clean li{margin-bottom:6px; font-size:.94rem;}
+  .tag{
+    display:inline-block; background:#fff7ed; color:var(--orange); border:1px solid #fed7aa;
+    padding:2px 10px; border-radius:999px; font-size:.75rem; font-weight:700; margin-right:6px;
+  }
+  .callout{
+    background:#fef2f2; border-left:5px solid var(--red); padding:12px 16px; border-radius:8px;
+    margin:12px 0; font-size:.92rem;
+  }
+  .callout.good{background:#f0fdf4; border-left-color:var(--green);}
+  .callout.info{background:#eff6ff; border-left-color:var(--blue);}
+  table.study{width:100%; border-collapse:collapse; margin-top:10px; font-size:.9rem;}
+  table.study th, table.study td{border:1px solid var(--line); padding:8px 10px; text-align:left;}
+  table.study th{background:#f1f5f9;}
+
+  footer.study-end{
+    text-align:center; padding:24px; color:var(--sub); font-size:.85rem;
+  }
+
+  /* ---------- QUIZ ---------- */
+  .quiz-shell{
+    background:var(--card); border-radius:18px; border:1px solid var(--line);
+    padding:30px; box-shadow:0 8px 24px rgba(0,0,0,.06); max-width:760px; margin:0 auto;
+  }
+  .quiz-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;}
+  .quiz-meta{font-size:.85rem; color:var(--sub); font-weight:600;}
+  .score-pill{
+    background:#ecfdf5; color:#047857; font-weight:700; padding:6px 14px; border-radius:999px;
+    font-size:.85rem; border:1px solid #a7f3d0;
+  }
+  .progress-outer{height:10px; background:#e5e7eb; border-radius:999px; overflow:hidden; margin-bottom:22px;}
+  .progress-inner{height:100%; background:linear-gradient(90deg,var(--blue),var(--orange)); width:0%; transition:width .3s;}
+  .q-text{font-size:1.15rem; font-weight:700; margin-bottom:20px; color:var(--ink);}
+  .options{display:flex; flex-direction:column; gap:12px;}
+  .opt-btn{
+    text-align:left; padding:14px 16px; border-radius:12px; border:2px solid var(--line);
+    background:#fff; cursor:pointer; font-size:.98rem; transition:.15s; display:flex; gap:10px; align-items:flex-start;
+  }
+  .opt-btn:hover:not(:disabled){border-color:var(--blue); background:#f5f8ff;}
+  .opt-btn .letter{
+    flex:none; width:26px; height:26px; border-radius:50%; background:#eef2ff; color:var(--blue-dark);
+    font-weight:800; font-size:.82rem; display:flex; align-items:center; justify-content:center;
+  }
+  .opt-btn.correct{border-color:var(--green); background:#f0fdf4;}
+  .opt-btn.correct .letter{background:var(--green); color:#fff;}
+  .opt-btn.wrong{border-color:var(--red); background:#fef2f2;}
+  .opt-btn.wrong .letter{background:var(--red); color:#fff;}
+  .opt-btn:disabled{cursor:default; opacity:.85;}
+  .feedback{
+    margin-top:18px; padding:12px 16px; border-radius:10px; font-weight:700; font-size:.95rem; display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.right{background:#f0fdf4; color:#166534; border:1px solid #bbf7d0;}
+  .feedback.wrong{background:#fef2f2; color:#991b1b; border:1px solid #fecaca;}
+  .quiz-actions{display:flex; justify-content:flex-end; margin-top:22px;}
+  .next-btn{
+    background:var(--blue-dark); color:#fff; border:none; padding:12px 26px; border-radius:10px;
+    font-weight:700; cursor:pointer; font-size:.95rem; display:none;
+  }
+  .next-btn.show{display:inline-block;}
+  .next-btn:hover{background:var(--blue);}
+  .start-screen, .end-screen{text-align:center; padding:20px 10px;}
+  .start-screen h2, .end-screen h2{color:var(--blue-dark); margin-top:0;}
+  .big-btn{
+    background:linear-gradient(120deg,var(--blue-dark),var(--orange)); color:#fff; border:none;
+    padding:14px 32px; border-radius:12px; font-size:1.05rem; font-weight:700; cursor:pointer; margin-top:14px;
+  }
+  .big-btn:hover{opacity:.92;}
+  .end-score{font-size:2.4rem; font-weight:800; color:var(--blue-dark); margin:14px 0;}
+  .end-sub{color:var(--sub); font-size:1rem;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>🤖 RPA & Lean Six Sigma — Complete Study Hub</h1>
+  <p>Everything from your 4 uploaded documents in one visual guide, plus a 143-question shuffled quiz engine.</p>
+  <nav class="tabs">
+    <button id="tabStudyBtn" class="active" onclick="showView('study')">📚 Study Guide</button>
+    <button id="tabQuizBtn" onclick="showView('quiz')">📝 Quiz (143 Questions)</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ======================= STUDY VIEW ======================= -->
+<div id="study" class="view active">
+
+  <div class="toc">
+    <h3>Jump to a topic</h3>
+    <div class="toc-links">
+      <a href="#t1">1. What is RPA?</a>
+      <a href="#t2">2. Attended / Unattended / IPA</a>
+      <a href="#t3">3. History & Evolution</a>
+      <a href="#t4">4. Cloud Computing Basics</a>
+      <a href="#t5">5. Benefits & ROI Stats</a>
+      <a href="#t6">6. Limitations & Risks</a>
+      <a href="#t7">7. RPA vs BPM vs BPA vs BPO</a>
+      <a href="#t8">8. Industry Applications</a>
+      <a href="#t9">9. Future of Work & Careers</a>
+      <a href="#t10">10. Planning an RPA Initiative</a>
+      <a href="#t11">11. Consulting & Case Studies</a>
+      <a href="#t12">12. Selecting Processes for RPA</a>
+      <a href="#t13">13. Documentation & Written Plan</a>
+      <a href="#t14">14. Measuring ROI</a>
+      <a href="#t15">15. Lean Methodology</a>
+      <a href="#t16">16. Six Sigma & DMAIC</a>
+      <a href="#t17">17. Lean Six Sigma & 5S</a>
+      <a href="#t18">18. Applying Lean/Six Sigma to RPA</a>
+    </div>
+  </div>
+
+  <section class="topic" id="t1">
+    <div class="kicker">Foundations</div>
+    <h2>1. What is Robotic Process Automation?</h2>
+    <div class="body">
+      <p><strong>Robotic Process Automation (RPA)</strong> is a technology that uses software robots ("bots") to perform repetitive, rule-based, structured digital tasks exactly like a human user would.</p>
+      <div class="stat-row">
+        <div class="stat-box"><div class="num">2012</div><div class="lbl">Term officially coined</div></div>
+        <div class="stat-box"><div class="num">Pat Geary</div><div class="lbl">Chief evangelist, Blue Prism</div></div>
+      </div>
+      <div class="grid3">
+        <div class="card-mini"><h4>Data Manipulation</h4><p>Cutting/pasting info between apps, downloading email attachments.</p></div>
+        <div class="card-mini"><h4>System Interaction</h4><p>Opening websites, logging into portals, reading/writing databases.</p></div>
+        <div class="card-mini"><h4>Process Automation</h4><p>Extracting content from structured forms and executing calculations.</p></div>
+      </div>
+      <p style="margin-top:14px;"><span class="tag">Market Leaders</span> UiPath · Automation Anywhere · SS&C Blue Prism · Pegasystems · Microsoft Power Automate</p>
+      <div class="callout info"><strong>Example:</strong> College attendance — faculty spent 20–30 min/week logging into ERP, opening spreadsheets, copying attendance manually. A "Run Attendance Bot" now signs in, uploads data, and exits automatically.</div>
+    </div>
+  </section>
+
+  <section class="topic" id="t2">
+    <div class="kicker">Deployment Models</div>
+    <h2>2. The Three Flavors of RPA</h2>
+    <div class="body">
+      <div class="grid3">
+        <div class="card-mini"><h4>① Attended RPA (RDA)</h4><p>Also called <strong>Robotic Desk Automation</strong>. Works as a virtual assistant alongside an employee; human triggers the process manually. Confined to a single desktop. Example: bank call center "Verify Customer" hotkey.</p></div>
+        <div class="card-mini"><h4>② Unattended RPA</h4><p>Runs independently in the back office on preset schedules/logic triggers — no human involvement. Example: midnight sales reporting, monthly utility billing.</p></div>
+        <div class="card-mini"><h4>③ Intelligent Process Automation (IPA)</h4><p>RPA + AI. Uses OCR/ML to read unstructured data (handwritten text, invoices), then RPA executes the structured action. Example: AI assesses accident-photo damage → RPA creates the claim.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="t3">
+    <div class="kicker">Context</div>
+    <h2>3. History & Evolution of Automation</h2>
+    <div class="body">
+      <ul class="clean">
+        <li><strong>Mythological origins:</strong> Greek god Hephaestus crafting "Automatones" — animate metal statues performing tasks.</li>
+        <li><strong>Stage 1 – Mainframe Era:</strong> Massive, expensive computers accessible only to trained experts.</li>
+        <li><strong>Stage 2 – The PC Revolution:</strong> Disconnected apps forced manual copy-paste between siloed systems.</li>
+        <li><strong>John McCarthy</strong> introduced mainframe time-sharing — a foundation of cloud computing.</li>
+        <li><strong>2008 financial crisis</strong> pushed organizations toward RPA (2008–2012) for rapid cost reduction.</li>
+        <li>Banking/regulated sectors adopted RPA for auditability, security, and compliance control.</li>
+      </ul>
+      <div class="callout"><strong>Core business case:</strong> "Manual work is inherently slow, error-prone, and carries high operational costs." RPA provides fast, accurate, low-cost execution.</div>
+    </div>
+  </section>
+
+  <section class="topic" id="t4">
+    <div class="kicker">Infrastructure</div>
+    <h2>4. Cloud Computing Basics (relevant to RPA hosting)</h2>
+    <div class="body">
+      <div class="grid2">
+        <div class="card-mini"><h4>SaaS</h4><p>Software accessed via a web browser. Salesforce pioneered this model.</p></div>
+        <div class="card-mini"><h4>On-Premises</h4><p>Complete control over infrastructure; ~9% of on-prem cost is software licenses.</p></div>
+        <div class="card-mini"><h4>Private Cloud</h4><p>Dedicated to a single organization.</p></div>
+        <div class="card-mini"><h4>Hybrid Cloud</h4><p>Combines public + private cloud infrastructure.</p></div>
+      </div>
+      <p style="margin-top:12px;">Major drawback of cloud computing: <strong>internet dependency</strong>. Hosted RPA typically runs on <strong>Virtual Machines (VMs)</strong>; Cloud-native RPA commonly uses <strong>Docker & Kubernetes</strong>.</p>
+    </div>
+  </section>
+
+  <section class="topic" id="t5">
+    <div class="kicker">Impact</div>
+    <h2>5. RPA Operational Benefits — Key Statistics</h2>
+    <div class="body">
+      <div class="stat-row">
+        <div class="stat-box"><div class="num">15 min</div><div class="lbl">Invoice task time (from 8 hrs, 500 entries)</div></div>
+        <div class="stat-box"><div class="num">86%</div><div class="lbl">Forrester-reported efficiency increase</div></div>
+        <div class="stat-box"><div class="num">Up to 70%</div><div class="lbl">Cost advantage vs traditional BPO</div></div>
+        <div class="stat-box"><div class="num">24×7</div><div class="lbl">Continuous bot operation, no breaks</div></div>
+      </div>
+      <p>RPA guarantees accuracy when rules are configured correctly (no accidental ₹10,000 vs ₹100,000 typos), enables immutable audit trails (GDPR, HIPAA, Sarbanes-Oxley), reduces fraud risk, and enables instant elastic scaling versus slow human hiring cycles.</p>
+      <h4 style="color:var(--blue);">Case Study — SBI Bank Loan Processing</h4>
+      <table class="study">
+        <tr><th></th><th>Before RPA</th><th>After RPA</th></tr>
+        <tr><td>Time</td><td>2–3 days (manual verification)</td><td>10–20 minutes (bot-driven)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="t6">
+    <div class="kicker">Constraints</div>
+    <h2>6. Limitations, Risks & Technical Debt</h2>
+    <div class="body">
+      <div class="callout"><strong>Cognitive limit:</strong> Bots blindly follow predefined rules — they cannot think, exercise judgment, or make subjective decisions (e.g., approving a complex loan). Human intervention is still required.</div>
+      <div class="grid2">
+        <div class="card-mini"><h4>Security Risks</h4><p>Bots handle sensitive data (accounts, passwords) — a breach could expose it widely.</p></div>
+        <div class="card-mini"><h4>Citrix / Environmental Hurdles</h4><p>Bots struggle in virtualized environments because they can't capture underlying on-screen text.</p></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="num">39%</div><div class="lbl">Bots deployed on schedule (PEGA survey)</div></div>
+        <div class="stat-box"><div class="num">18 months</div><div class="lbl">Average bot development timeline</div></div>
+      </div>
+      <p><strong>Total Cost of Ownership (TCO)</strong> extends beyond licensing: infrastructure, ongoing training, continuous maintenance, and consulting fees. UI automation is fragile — if a target application's interface changes, the bot fails instantly.</p>
+    </div>
+  </section>
+
+  <section class="topic" id="t7">
+    <div class="kicker">Enterprise Methodologies</div>
+    <h2>7. RPA vs BPM vs BPA vs BPO</h2>
+    <div class="body">
+      <table class="study">
+        <tr><th>Methodology</th><th>Focus / Scope</th></tr>
+        <tr><td><strong>RPA</strong></td><td>Task-level — automates a specific granular part of a process (e.g., bot copies new-employee data into HR database).</td></tr>
+        <tr><td><strong>BPM</strong></td><td>Process-level — strategic redesign of an entire business process, including workflows + IT assets. Requires significant time/training.</td></tr>
+        <tr><td><strong>BPA</strong></td><td>End-to-end flow — orchestrates a complete workflow start to finish (e.g., full onboarding lifecycle).</td></tr>
+        <tr><td><strong>BPO</strong></td><td>Third-party — transfers execution of work to an outside (often offshore) company.</td></tr>
+      </table>
+      <p style="margin-top:10px;">RPA and BPM are <strong>complementary</strong>: BPM optimizes the overall process; RPA then automates remaining manual tasks within it. RPA disrupts BPO by letting organizations automate transactional work internally instead of outsourcing it.</p>
+    </div>
+  </section>
+
+  <section class="topic" id="t8">
+    <div class="kicker">Real-world use</div>
+    <h2>8. Industry-Specific RPA Applications</h2>
+    <div class="body">
+      <div class="grid3">
+        <div class="card-mini"><h4>Banking & Finance</h4><p>Account opening, loan processing, KYC & AML verification.</p></div>
+        <div class="card-mini"><h4>Healthcare & Pharma</h4><p>2nd largest adopter — patient registration, billing, insurance claims, hospital admin.</p></div>
+        <div class="card-mini"><h4>Telecom & Media</h4><p>Massive data processing acceleration, faster customer service response.</p></div>
+        <div class="card-mini"><h4>Education</h4><p>Automated attendance uploads, exam processing, admissions.</p></div>
+        <div class="card-mini"><h4>E-Commerce</h4><p>Order processing, invoice generation, refund management.</p></div>
+        <div class="card-mini"><h4>Government</h4><p>Passport verification, tax processing, pension management.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="t9">
+    <div class="kicker">Workforce</div>
+    <h2>9. The Future of Work & RPA Careers</h2>
+    <div class="body">
+      <div class="stat-row">
+        <div class="stat-box"><div class="num">60%</div><div class="lbl">Time white-collar workers spend on manual tasks (McKinsey)</div></div>
+        <div class="stat-box"><div class="num">45%</div><div class="lbl">Workforce activities potentially automatable (McKinsey)</div></div>
+        <div class="stat-box"><div class="num">9%</div><div class="lbl">Global jobs projected eliminated by 2025 (Forrester ≈230M roles)</div></div>
+        <div class="stat-box"><div class="num">+40%</div><div class="lbl">RPA career growth — 2nd fastest-growing category on LinkedIn</div></div>
+      </div>
+      <div class="grid3">
+        <div class="card-mini"><h4>RPA Developers & Solution Architects</h4><p>Design and build the automation footprint.</p></div>
+        <div class="card-mini"><h4>Business Analysts & Process Consultants</h4><p>Map workflows and qualify automation pipelines.</p></div>
+        <div class="card-mini"><h4>Automation Testers & AI Engineers</h4><p>Ensure quality and integrate cognitive AI.</p></div>
+      </div>
+      <h4 style="color:var(--blue); margin-top:16px;">Consumer Automation (Helpshift report, 75M tickets / 71M bot messages)</h4>
+      <p>65% of millennials prefer engaging with automation tools; 49% appreciate 24/7 availability.</p>
+    </div>
+  </section>
+
+  <section class="topic" id="t10">
+    <div class="kicker">Planning</div>
+    <h2>10. Planning an RPA Initiative — Avoiding the Rush</h2>
+    <div class="body">
+      <div class="callout">RPA's drag-and-drop simplicity tempts teams to rush and build bots without a strategic foundation — leading to bots that break and chaotic, failed projects.</div>
+      <h4 style="color:var(--blue);">The Written Plan Must Include:</h4>
+      <ul class="clean">
+        <li>Key priorities & objectives aligned with business goals</li>
+        <li>Defined roles/responsibilities for every team member</li>
+        <li>Security protocols review</li>
+        <li>IT infrastructure impact assessment</li>
+        <li>Governance & compliance frameworks</li>
+      </ul>
+      <h4 style="color:var(--blue);">Brainstorming Phase (before the written plan)</h4>
+      <p>Freewheeling sessions with representatives from Finance, HR, Marketing, Sales, Legal, and the wider enterprise — no fear of criticism, to uncover the widest range of opportunities.</p>
+      <h4 style="color:var(--blue);">Employee Ideation Workshops (4 phases)</h4>
+      <ol>
+        <li><strong>RPA Fundamentals</strong> — tutorial on bots, use cases, pitfalls</li>
+        <li><strong>Process Identification</strong> — pin ideas to a whiteboard</li>
+        <li><strong>Scoring Ideas</strong> — feasibility, cost, potential ROI</li>
+        <li><strong>Validation</strong> — smaller teams present & debate before adding to the pipeline</li>
+      </ol>
+      <h4 style="color:var(--blue);">Assessing Current Operations (5 pre-planning questions)</h4>
+      <ul class="clean">
+        <li><strong>Baseline</strong> — existing degree of automation</li>
+        <li><strong>Performance</strong> — what works, what's falling short</li>
+        <li><strong>Feasibility</strong> — how repetitive, how many people/hours involved</li>
+        <li><strong>History</strong> — what past tech initiatives failed and why</li>
+        <li><strong>Sentiment</strong> — workforce resistance / job-loss fears</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="topic" id="t11">
+    <div class="kicker">External Expertise</div>
+    <h2>11. RPA Consulting & Case Studies</h2>
+    <div class="body">
+      <p>Consultants bring lifecycle experience (anticipating danger points), objective perspective, proprietary frameworks/code libraries, AI integration speed, Center of Excellence (CoE) assembly, compliance handling, and optional Robotics-as-a-Service (RaaS) hosting. <strong>Vendor-agnostic</strong> selection is essential — avoid consultants with financial ties to specific RPA vendors.</p>
+      <div class="grid3">
+        <div class="card-mini"><h4>Genpact & Aerospace Firm</h4><p>Process assessment → platform selection → CoE → pilot. Result: <strong>30–50% productivity savings</strong>, projected <strong>8X ROI</strong> over 3 years.</p></div>
+        <div class="card-mini"><h4>Deloitte & Global Bank</h4><p>First bot live in <strong>six weeks</strong>. Scaled to <strong>150+ bots</strong>, 120k weekly requests, workforce at 30% of human cost, <strong>$40M</strong> est. 3-year savings.</p></div>
+        <div class="card-mini"><h4>EY & Rental Car Company</h4><p>Replaced manual Excel/scripting in Budapest shared services. <strong>900% projected pilot ROI</strong>, <strong>€1.0M</strong> 3-year value; expanding to 200–400 FTEs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="t12">
+    <div class="kicker">Candidate Selection</div>
+    <h2>12. Selecting the Right Processes for RPA</h2>
+    <div class="body">
+      <div class="grid3">
+        <div class="card-mini"><h4>Tedious</h4><p>Little-knowledge, cut-and-paste, standard clicking.</p></div>
+        <div class="card-mini"><h4>Time-Consuming</h4><p>Late outcomes — extensive reports, end-of-quarter workloads.</p></div>
+        <div class="card-mini"><h4>Repetitive</h4><p>Strict, unchanging steps every execution.</p></div>
+      </div>
+      <h4 style="color:var(--blue); margin-top:14px;">Deeper Selection Filters</h4>
+      <ul class="clean">
+        <li><strong>Rules-based & defined</strong> — clear IF/THEN logic, documented steps</li>
+        <li><strong>Frequency</strong> — ideally multiple times a week</li>
+        <li><strong>Volumes</strong> — high-speed, high-volume processing</li>
+        <li><strong>Error-prone</strong> — where manual mistakes are common</li>
+        <li><strong>Sensitive data protection, customization avoidance (no API), immediate scalability, departmental silos</strong></li>
+      </ul>
+      <div class="callout good"><strong>Start with the Back-Office:</strong> stable, controlled, rules-based — the safest place to build confidence. <strong>Avoid Front-Office</strong> first — unpredictable customer interactions carry high risk of poor experience.</div>
+      <p>Universal RPA-ready tasks: <strong>Data Migration, Data Updates, Tracking & Alerts</strong>.</p>
+    </div>
+  </section>
+
+  <section class="topic" id="t13">
+    <div class="kicker">Rigor</div>
+    <h2>13. Documenting Candidate Processes</h2>
+    <div class="body">
+      <ol>
+        <li><strong>Process Rationales</strong> — why the process is executed</li>
+        <li><strong>Workflow Mapping</strong> — exact step-by-step / flowcharts</li>
+        <li><strong>Active Workers</strong> — names of staff currently doing the task</li>
+        <li><strong>System Inventory</strong> — all IT assets/software involved</li>
+        <li><strong>Security & Compliance</strong> — regulatory & governance requirements</li>
+      </ol>
+      <h4 style="color:var(--blue);">Formulating the Written Plan</h4>
+      <p>High-level objectives: reduce FTE time, improve cycle/turnaround times, lower error rates. Assemble a cross-functional core team with a strong leader; IT must be deeply involved for governance & security. The plan must align with digital transformation goals and be backed by an executive champion.</p>
+      <div class="callout"><strong>Roadmap:</strong> ① Pilot / proof of concept → ② Review & evaluate (critical — early failure can doom the whole program) → ③ Scale initiative to new departments/processes.</div>
+    </div>
+  </section>
+
+  <section class="topic" id="t14">
+    <div class="kicker">Financials</div>
+    <h2>14. Measuring ROI for RPA</h2>
+    <div class="body">
+      <p>Accurate ROI typically requires <strong>at least a year</strong> of full production operation. Return is usually measured via reduced FTE labor cost.</p>
+      <h4 style="color:var(--blue);">Worked Example — Invoicing Automation</h4>
+      <table class="study">
+        <tr><th>ROI Component</th><th>Annual Value</th></tr>
+        <tr><td>Manual labor cost (4 FTEs @ $20/hr, 40 hrs/wk)</td><td>$166,400</td></tr>
+        <tr><td>Post-RPA labor cost (after 60% reduction)</td><td>$58,240</td></tr>
+        <tr><td>Net labor cost savings</td><td>$108,160</td></tr>
+        <tr><td>RPA system O&amp;M cost</td><td>$80,000</td></tr>
+        <tr><td><strong>Net Financial Return</strong></td><td><strong>$28,160</strong></td></tr>
+      </table>
+      <h4 style="color:var(--blue); margin-top:14px;">Qualitative Value Beyond Labor Savings</h4>
+      <div class="grid3">
+        <div class="card-mini"><h4>Accuracy</h4><p>Decline in errors vs manual input.</p></div>
+        <div class="card-mini"><h4>Customer Satisfaction</h4><p>CSAT / NPS scores (−100 to 100).</p></div>
+        <div class="card-mini"><h4>Agility</h4><p>24/7 speed, instant scaling.</p></div>
+        <div class="card-mini"><h4>Employee Satisfaction</h4><p>Morale surveys, absenteeism/turnover.</p></div>
+        <div class="card-mini"><h4>Innovation</h4><p>Freed-up time reallocated to strategic work.</p></div>
+        <div class="card-mini"><h4>Analytics</h4><p>Superior tracking & real-time visibility.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="t15">
+    <div class="kicker">Process Methodology</div>
+    <h2>15. Lean Methodology</h2>
+    <div class="body">
+      <p><strong>Lean</strong> focuses on maximizing efficiency through the systematic elimination of <strong>waste, errors, and delays</strong>. It requires a fundamental, long-term cultural shift — not a quick fix.</p>
+      <h4 style="color:var(--blue);">History</h4>
+      <ul class="clean">
+        <li><strong>1913</strong> — Henry Ford introduces the moving assembly line (mass production).</li>
+        <li><strong>1950</strong> — Eiji Toyoda visits a Ford plant, realizes mass production doesn't fit Japan's market → leads development of the <strong>Toyota Production System (TPS)</strong> via Kaizen (continuous improvement).</li>
+        <li><strong>1980s</strong> — Jim Womack formalizes the term "Lean."</li>
+        <li><strong>W. Edwards Deming</strong> — statistician, precursor to Lean via Total Quality Management (TQM): Customer Focus, Continuous Improvement, Employee Involvement, Fact-Based Decisions.</li>
+      </ul>
+      <h4 style="color:var(--blue);">The 5 Core Principles of Lean</h4>
+      <ol>
+        <li><strong>Value</strong> — what the customer is willing to pay for</li>
+        <li><strong>Value Stream</strong> — mapping value across development, production, distribution</li>
+        <li><strong>Flow</strong> — breaking a process into small optimized steps</li>
+        <li><strong>Pull</strong> — producing only when needed (just-in-time), reduces inventory waste</li>
+        <li><strong>Perfection</strong> — continuous improvement (Kaizen), the most important principle</li>
+      </ol>
+      <h4 style="color:var(--blue);">The Seven Wastes of Lean</h4>
+      <div class="grid3">
+        <div class="card-mini"><h4>Motion</h4><p>Unnecessary physical movement.</p></div>
+        <div class="card-mini"><h4>Transport</h4><p>Inefficient movement of materials/data.</p></div>
+        <div class="card-mini"><h4>Defects</h4><p>Errors requiring rework.</p></div>
+        <div class="card-mini"><h4>Over-Production</h4><p>Producing more than required.</p></div>
+        <div class="card-mini"><h4>Inventory</h4><p>Excess materials draining capital/attention.</p></div>
+        <div class="card-mini"><h4>Waiting</h4><p>Idle time from bottlenecks.</p></div>
+        <div class="card-mini"><h4>Over-Processing</h4><p>Adding value beyond what's paid for.</p></div>
+      </div>
+      <div class="callout good">Implementation tip: start with one small problem to build learning experience; use Slack/Asana/SmartSheet for tracking.</div>
+    </div>
+  </section>
+
+  <section class="topic" id="t16">
+    <div class="kicker">Process Methodology</div>
+    <h2>16. Six Sigma & the DMAIC Framework</h2>
+    <div class="body">
+      <p><strong>Six Sigma</strong> focuses on quality/consistency via data-driven defect reduction. Formalized by <strong>Motorola</strong> (mid-1980s) to improve its pocket-pager business; championed by GE CEO <strong>Jack Welch</strong>.</p>
+      <div class="stat-row">
+        <div class="stat-box"><div class="num">3.4</div><div class="lbl">Target Defects Per Million Opportunities (DPMO)</div></div>
+        <div class="stat-box"><div class="num">68.26%</div><div class="lbl">Data within ±1 standard deviation (normal curve)</div></div>
+        <div class="stat-box"><div class="num">10X</div><div class="lbl">Quality gain moving from 3σ (66,807 DPMO) → 4σ (6,210 DPMO)</div></div>
+      </div>
+      <p><strong>DPO (Defects per Opportunity)</strong> = Total Defects Observed ÷ Total Opportunities — a standardized way to compare process quality across varying complexity.</p>
+      <h4 style="color:var(--blue);">DMAIC — the 5-phase Six Sigma framework</h4>
+      <table class="study">
+        <tr><th>Phase</th><th>Purpose</th></tr>
+        <tr><td><strong>Define</strong></td><td>Understand the practical problem & customer requirements.</td></tr>
+        <tr><td><strong>Measure</strong></td><td>Quantify current process performance / baseline data.</td></tr>
+        <tr><td><strong>Analyze</strong></td><td>Identify root causes of defects/bottlenecks.</td></tr>
+        <tr><td><strong>Improve</strong></td><td>Develop, implement & verify solutions.</td></tr>
+        <tr><td><strong>Control</strong></td><td>Long-term monitoring & standardization to sustain gains.</td></tr>
+      </table>
+      <h4 style="color:var(--blue);">Six Sigma Leadership Roles</h4>
+      <div class="grid3">
+        <div class="card-mini"><h4>Executive</h4><p>Buy-in, sets objectives, approvals.</p></div>
+        <div class="card-mini"><h4>Champion</h4><p>Operational management, resources, removes roadblocks.</p></div>
+        <div class="card-mini"><h4>Process Owner</h4><p>Manages team, keeps project on track using statistics.</p></div>
+      </div>
+      <h4 style="color:var(--blue); margin-top:14px;">Proficiency Belts</h4>
+      <p>White & Yellow (basic concepts) → <strong>Green Belt</strong> (project teams, smaller projects) → <strong>Black Belt</strong> (advanced expertise, project leaders) → <strong>Master Black Belt</strong> (coaches/teachers, culture change).</p>
+    </div>
+  </section>
+
+  <section class="topic" id="t17">
+    <div class="kicker">Integration</div>
+    <h2>17. Lean Six Sigma & the 5S Framework</h2>
+    <div class="body">
+      <p><strong>Lean Six Sigma</strong> merges Lean's waste reduction (speed & efficiency) with Six Sigma's defect prevention (precision & quality) to maximize customer value. Common approach: apply Lean first to streamline/remove waste, then Six Sigma to minimize errors.</p>
+      <h4 style="color:var(--blue);">The 5S Framework</h4>
+      <table class="study">
+        <tr><th>#</th><th>Step (Japanese)</th><th>Meaning</th></tr>
+        <tr><td>1</td><td><strong>Sort</strong> (Seiri)</td><td>Remove needless clutter/processes.</td></tr>
+        <tr><td>2</td><td><strong>Straighten</strong> (Seiton)</td><td>Organize resources efficiently for easy access.</td></tr>
+        <tr><td>3</td><td><strong>Shine</strong> (Seiso)</td><td>Daily cleanliness; identify root causes of dirtiness.</td></tr>
+        <tr><td>4</td><td><strong>Standardize</strong> (Seiketsu)</td><td>Step-by-step processes with clear roles.</td></tr>
+        <tr><td>5</td><td><strong>Sustain</strong> (Shitsuke)</td><td>Uphold and maintain the standards over time.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="topic" id="t18">
+    <div class="kicker">Synthesis</div>
+    <h2>18. Applying Lean & Six Sigma to RPA</h2>
+    <div class="body">
+      <p>Applying process methodologies <strong>before</strong> RPA implementation maximizes automation impact — even if it delays the project. Automating a broken/inefficient process just makes the inefficiency run faster.</p>
+      <ol>
+        <li><strong>Identify Root Causes</strong> — evaluate bottlenecks, redesign before automating.</li>
+        <li><strong>FMEA Analysis</strong> — Failure Mode and Effect Analysis to brainstorm unintended consequences of process changes.</li>
+        <li><strong>Observe Motion</strong> — walk the office to see the physical reality of desk work and find true opportunities.</li>
+        <li><strong>Streamline Authority</strong> — RPA can embed exception logic to streamline managerial approvals.</li>
+      </ol>
+      <div class="callout"><strong>Why Lean before RPA?</strong> It removes waste before automation — ensuring bots automate an optimized process, not a flawed one.</div>
+    </div>
+  </section>
+
+  <footer class="study-end">📚 You've covered every slide from all 4 documents. Head to the Quiz tab to test yourself on all 143 questions!</footer>
+</div>
+
+<!-- ======================= QUIZ VIEW ======================= -->
+<div id="quiz" class="view">
+  <div class="quiz-shell">
+
+    <div id="startScreen" class="start-screen">
+      <h2>🎯 Ready for the Full Quiz?</h2>
+      <p style="color:var(--sub);">143 questions total — the 80 original questions from your PDF question bank <strong>plus 63 new questions</strong> covering everything else in the slides (case studies, DMAIC, 5S, statistics, ROI math, and more).</p>
+      <p style="color:var(--sub);">Questions and answer-option order are shuffled every time you start.</p>
+      <button class="big-btn" onclick="startQuiz()">Start Quiz →</button>
+    </div>
+
+    <div id="quizScreen" style="display:none;">
+      <div class="quiz-top">
+        <div class="quiz-meta">Question <span id="qNum">1</span> / <span id="qTotal">143</span></div>
+        <div class="score-pill">Score: <span id="scoreNow">0</span></div>
+      </div>
+      <div class="progress-outer"><div class="progress-inner" id="progressBar"></div></div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback" id="feedbackBox"></div>
+      <div class="quiz-actions">
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+      </div>
+    </div>
+
+    <div id="endScreen" class="end-screen" style="display:none;">
+      <h2>🏁 Quiz Complete!</h2>
+      <div class="end-score"><span id="finalScore">0</span> / 143</div>
+      <div class="end-sub" id="finalMsg"></div>
+      <button class="big-btn" onclick="startQuiz()">Retake Quiz (Re-shuffled)</button>
+    </div>
+
+  </div>
+</div>
+
+</main>
+
+<script>
+/* ---------------- TAB SWITCHING ---------------- */
+function showView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  document.getElementById('tabStudyBtn').classList.toggle('active', name==='study');
+  document.getElementById('tabQuizBtn').classList.toggle('active', name==='quiz');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------------- QUESTION BANK ---------------- */
+/* ORIGINAL 80 QUESTIONS — exactly as provided in the PDF question bank (content unaltered) */
+const originalQuestions = [
+{q:"What does RPA stand for?", o:["Robotic Process Analysis","Robotic Process Automation","Rapid Process Automation","Robotic Programming Application"], a:"Robotic Process Automation"},
+{q:"What is the primary purpose of Robotic Process Automation (RPA)?", o:["Designing computer hardware","Automating repetitive, rule-based digital tasks","Developing mobile applications","Managing computer networks"], a:"Automating repetitive, rule-based digital tasks"},
+{q:"Which of the following is a common activity performed by an RPA bot?", o:["Software coding","Opening websites and logging into portals","Designing databases","Creating operating systems"], a:"Opening websites and logging into portals"},
+{q:"The term \"Robotic Process Automation (RPA)\" was officially coined in:", o:["2008","2010","2012","2015"], a:"2012"},
+{q:"Who officially coined the term \"Robotic Process Automation\"?", o:["Bill Gates","Pat Geary","Marc Benioff","John McCarthy"], a:"Pat Geary"},
+{q:"Which of the following is an enterprise-grade RPA platform?", o:["MATLAB","MySQL","UiPath","Eclipse"], a:"UiPath"},
+{q:"Which RPA deployment model works alongside a human employee?", o:["Attended RPA","Unattended RPA","Manual Workflow","Batch Processing"], a:"Attended RPA"},
+{q:"Attended RPA is also known as:", o:["Robotic Database Automation","Robotic Desk Automation (RDA)","Robotic Data Analysis","Robotic Decision Automation"], a:"Robotic Desk Automation (RDA)"},
+{q:"Which RPA model executes tasks without human intervention?", o:["Attended RPA","Assisted Automation","Unattended RPA","Manual Processing"], a:"Unattended RPA"},
+{q:"Which deployment model is suitable for automating midnight sales reports?", o:["Attended RPA","Unattended RPA","Manual Processing","Interactive Processing"], a:"Unattended RPA"},
+{q:"Intelligent Process Automation (IPA) combines RPA with:", o:["Blockchain","Artificial Intelligence","Cloud Storage","Networking"], a:"Artificial Intelligence"},
+{q:"Traditional rule-based RPA cannot efficiently process:", o:["Structured spreadsheets","Structured databases","Unstructured data","Digital forms"], a:"Unstructured data"},
+{q:"Which technology helps IPA read handwritten text and invoices?", o:["OCR","HTML","SQL","CSS"], a:"OCR"},
+{q:"Which of the following is the final output of IPA after AI processing?", o:["Structured business action","Manual approval only","Software development","Database creation"], a:"Structured business action"},
+{q:"Which business process is most suitable for RPA?", o:["Creative product design","High-volume repetitive rule-based tasks","Business strategy planning","Marketing campaign creation"], a:"High-volume repetitive rule-based tasks"},
+{q:"Which objective best describes RPA?", o:["Designing operating systems","Automating repetitive business activities","Manufacturing robots","Building databases"], a:"Automating repetitive business activities"},
+{q:"A customer service executive verifies customer details before processing a request. Which RPA type is most suitable?", o:["Attended RPA","Unattended RPA","Hybrid Cloud","SaaS"], a:"Attended RPA"},
+{q:"Which is a limitation of traditional RPA?", o:["Makes human-like judgments","Learns automatically","Cannot make cognitive decisions","Understands emotions"], a:"Cannot make cognitive decisions"},
+{q:"Which historical innovation laid the foundation for cloud computing?", o:["Time-sharing on mainframes","Social media","Mobile computing","Artificial Intelligence"], a:"Time-sharing on mainframes"},
+{q:"Who introduced the concept of Mainframe Time-Sharing?", o:["John McCarthy","Alan Turing","Steve Jobs","Tim Berners-Lee"], a:"John McCarthy"},
+{q:"What is the primary objective of Robotic Process Automation (RPA) in business process automation?", o:["Automate repetitive rule-based digital tasks","Develop enterprise applications","Design computer hardware","Manage network infrastructure"], a:"Automate repetitive rule-based digital tasks"},
+{q:"Which cloud service model allows software to be accessed through a web browser?", o:["IaaS","SaaS","PaaS","LAN"], a:"SaaS"},
+{q:"Salesforce is widely known for pioneering:", o:["OCR","SaaS","IoT","Blockchain"], a:"SaaS"},
+{q:"Which is an advantage of On-Premises Computing?", o:["Complete control over infrastructure","Zero maintenance cost","No hardware ownership","Unlimited scalability"], a:"Complete control over infrastructure"},
+{q:"According to the notes, approximately what percentage of on-premises costs are software licenses?", o:["25%","50%","9%","75%"], a:"9%"},
+{q:"Which is a major drawback of cloud computing?", o:["Unlimited customization","Internet dependency","No subscription cost","No security concerns"], a:"Internet dependency"},
+{q:"Which cloud deployment model combines both public and private cloud infrastructure?", o:["Public Cloud","Private Cloud","Hybrid Cloud","Community Cloud"], a:"Hybrid Cloud"},
+{q:"Which cloud deployment model is dedicated to a single organization?", o:["Public Cloud","Private Cloud","Hybrid Cloud","Community Cloud"], a:"Private Cloud"},
+{q:"Hosted RPA in the cloud generally runs on:", o:["Virtual Machines (VMs)","Smartphones","IoT devices","Routers"], a:"Virtual Machines (VMs)"},
+{q:"Cloud-native RPA commonly uses:", o:["Docker and Kubernetes","MS Paint","FTP servers only","Desktop shortcuts"], a:"Docker and Kubernetes"},
+{q:"What is the primary objective of Lean methodology?", o:["Eliminate waste and improve efficiency","Increase inventory","Increase documentation","Increase process complexity"], a:"Eliminate waste and improve efficiency"},
+{q:"Which methodology focuses primarily on reducing process variation?", o:["Six Sigma","Agile","Scrum","Waterfall"], a:"Six Sigma"},
+{q:"Which is the first phase of the DMAIC cycle?", o:["Define","Measure","Improve","Control"], a:"Define"},
+{q:"What is the first principle of Lean Thinking? (Foundations doc)", o:["Value","Flow","Pull","Perfection"], a:"Value"},
+{q:"Producing products only after customer demand represents which Lean principle?", o:["Pull","Flow","Value","Perfection"], a:"Pull"},
+{q:"Which company developed the Toyota Production System (TPS)?", o:["Toyota","IBM","Microsoft","Oracle"], a:"Toyota"},
+{q:"What is the primary purpose of the Lean Pull principle?", o:["Produce only when needed","Increase inventory","Delay production","Increase batch size"], a:"Produce only when needed"},
+{q:"Which Lean 5S activity focuses on arranging tools systematically?", o:["Straighten (Seiton)","Shine (Seiso)","Sustain (Shitsuke)","Sort (Seiri)"], a:"Straighten (Seiton)"},
+{q:"Which Lean waste occurs when people or machines remain idle?", o:["Waiting","Motion","Inventory","Transportation"], a:"Waiting"},
+{q:"Why should Lean be implemented before RPA?", o:["Removes waste before automation","Increases manual intervention","Eliminates documentation","Delays implementation"], a:"Removes waste before automation"},
+{q:"What is the primary objective of process methodologies before implementing RPA?", o:["Develop programming languages","Optimize business performance before automation","Increase manual work","Design hardware systems"], a:"Optimize business performance before automation"},
+{q:"Lean methodology primarily focuses on:", o:["Increasing inventory","Minimizing waste, errors, and delays","Developing databases","Managing cloud infrastructure"], a:"Minimizing waste, errors, and delays"},
+{q:"Six Sigma primarily focuses on:", o:["Software development","Process quality and variation reduction","Hardware maintenance","Social media management"], a:"Process quality and variation reduction"},
+{q:"Lean Six Sigma combines:", o:["Lean and Agile","Lean and Six Sigma","Agile and Scrum","DevOps and Waterfall"], a:"Lean and Six Sigma"},
+{q:"Who introduced the moving assembly line in 1913?", o:["Eiji Toyoda","Henry Ford","W. Edwards Deming","Jim Womack"], a:"Henry Ford"},
+{q:"Toyota Production System (TPS) was developed under the leadership of:", o:["Henry Ford","Bill Gates","Eiji Toyoda","Taiichi Ohno"], a:"Eiji Toyoda"},
+{q:"Who formalized the term \"Lean\" during the 1980s?", o:["Henry Ford","Jim Womack","W. Edwards Deming","Michael Porter"], a:"Jim Womack"},
+{q:"Which is the first principle of Lean Thinking? (Process Methodologies doc)", o:["Flow","Pull","Value","Perfection"], a:"Value"},
+{q:"Which Lean principle maps activities to eliminate waste?", o:["Value Stream","Flow","Pull","Kaizen"], a:"Value Stream"},
+{q:"Producing only when required by customer demand represents:", o:["Flow","Pull","Perfection","Value"], a:"Pull"},
+{q:"Continuous improvement in Lean is known as:", o:["DMAIC","Kanban","Kaizen","Scrum"], a:"Kaizen"},
+{q:"According to the notes, successful Lean implementation requires:", o:["Short-term fixes","Fundamental cultural change","More documentation only","Large inventories"], a:"Fundamental cultural change"},
+{q:"During Lean implementation, organizations are advised to:", o:["Start with large projects immediately","Begin by solving one small problem","Automate every process at once","Eliminate communication"], a:"Begin by solving one small problem"},
+{q:"Which collaboration platform is mentioned for tracking Lean implementation?", o:["Photoshop","Slack","Oracle Database","AutoCAD"], a:"Slack"},
+{q:"According to Six Sigma, the target defect rate is approximately:", o:["34 defects per million opportunities","3.4 defects per million opportunities","340 defects per million opportunities","0 defects per million opportunities"], a:"3.4 defects per million opportunities"},
+{q:"What is the major risk of rushing RPA implementation?", o:["Faster ROI","Project failure due to unstructured automation","Lower development cost","Improved governance"], a:"Project failure due to unstructured automation"},
+{q:"Before starting RPA development, organizations should first prepare:", o:["Marketing plan","Strategic written implementation plan","Financial audit report","Website design"], a:"Strategic written implementation plan"},
+{q:"Which of the following should be included in an RPA implementation plan?", o:["Security protocols and governance","Employee salary records","Social media strategy","Product advertisements"], a:"Security protocols and governance"},
+{q:"The primary objective of brainstorming sessions during RPA planning is to:", o:["Recruit employees","Identify automation opportunities","Conduct software testing","Reduce hardware costs"], a:"Identify automation opportunities"},
+{q:"During employee ideation workshops, automation ideas are evaluated mainly based on:", o:["Employee age and experience","Feasibility, cost, and Return on Investment (ROI)","Office location","Programming language preference"], a:"Feasibility, cost, and Return on Investment (ROI)"},
+{q:"A manufacturing company automates its existing approval workflow without eliminating redundant activities or process bottlenecks. What is the most likely outcome?", o:["The inefficient process is automated without improving efficiency","Process quality automatically reaches Six Sigma level","All approval delays are eliminated","Employee workload becomes zero"], a:"The inefficient process is automated without improving efficiency"},
+{q:"State the primary objective of Six Sigma in quality management.", o:["Reduce process variation","Increase inventory","Improve marketing campaigns","Reduce workforce size"], a:"Reduce process variation"},
+{q:"Select the quality metric commonly used to measure process defects in Six Sigma.", o:["Defects Per Opportunity (DPO)","Return on Investment (ROI)","Customer Satisfaction Score (CSAT)","Key Performance Indicator (KPI)"], a:"Defects Per Opportunity (DPO)"},
+{q:"Two organisations are evaluating RPA platforms. Company A selects a solution solely based on a vendor's recommendation, whereas Company B compares multiple platforms based on business requirements, scalability, security, and total cost of ownership. Which approach is more appropriate?", o:["Company B's vendor-agnostic evaluation","Company A's single-vendor recommendation","Select the most expensive platform","Choose the newest platform without evaluation"], a:"Company B's vendor-agnostic evaluation"},
+{q:"A process improvement team maps every activity from customer request to product delivery. What is the primary purpose of Value Stream Mapping?", o:["Maps customer value across processes","Increases inventory levels","Replaces quality inspection","Reduces employee training"], a:"Maps customer value across processes"},
+{q:"State the target Defects Per Million Opportunities (DPMO) for a Six Sigma process.", o:["3.4","34","340","3400"], a:"3.4"},
+{q:"Select the Lean principle that represents continuous improvement towards operational excellence.", o:["Perfection","Flow","Pull","Value"], a:"Perfection"},
+{q:"A manufacturing organisation is beginning its Lean transformation. What should be the first implementation step?", o:["Start with a single problem","Automate every process immediately","Increase inventory levels","Eliminate documentation"], a:"Start with a single problem"},
+{q:"State the primary objective of Lean methodology in business process improvement.", o:["Eliminate waste","Increase workforce","Improve security","Increase inventory"], a:"Eliminate waste"},
+{q:"A quality improvement project follows the Define, Measure, Analyse, Improve, and Control (DMAIC) framework. What is its primary purpose?", o:["Structured process improvement","Recruit employees","Develop software applications","Manage cloud infrastructure"], a:"Structured process improvement"},
+{q:"State the primary responsibility of a Six Sigma Champion during a process improvement project.", o:["Manages resources and removes roadblocks","Develops automation scripts","Performs software testing","Maintains databases"], a:"Manages resources and removes roadblocks"},
+{q:"A manufacturing team wants to arrange workplace tools so they are easy to locate and access. Which Lean 5S activity should be performed?", o:["Straighten (Seiton)","Sort (Seiri)","Shine (Seiso)","Sustain (Shitsuke)"], a:"Straighten (Seiton)"},
+{q:"A retail bank wants to automate customer account verification. The process is repetitive, rule-based, uses structured digital data, and follows a standard workflow for every customer. Which business process is the most suitable candidate for RPA?", o:["Customer account verification","Product pricing strategy","Marketing campaign planning","Business expansion planning"], a:"Customer account verification"},
+{q:"Interpret the primary purpose of a written implementation plan in an RPA project.", o:["Provides a strategic blueprint for implementation","Replaces system testing","Eliminates user training","Reduces infrastructure cost"], a:"Provides a strategic blueprint for implementation"},
+{q:"An organisation plans to automate one of its business processes. Which activity should be completed before selecting a process for automation?", o:["Operational assessment","Hardware installation","Software licensing","Network configuration"], a:"Operational assessment"},
+{q:"An organisation is planning to automate its invoice processing workflow. Which department should actively participate in the initial RPA brainstorming session?", o:["Finance","Marketing","Legal","Facilities Management"], a:"Finance"},
+{q:"An organisation begins automating processes without proper planning or process analysis. What is the most likely consequence?", o:["Chaotic project outcomes","Immediate productivity improvement","Automatic elimination of process bottlenecks","Reduced requirement for testing"], a:"Chaotic project outcomes"},
+{q:"Select the document that provides the strategic roadmap for implementing an RPA initiative.", o:["Written implementation plan","Audit report","User manual","Test report"], a:"Written implementation plan"},
+{q:"Choose the consulting approach that provides an unbiased evaluation of multiple RPA platforms before recommending a solution.", o:["Vendor-agnostic approach","Single-vendor recommendation","Closed-source strategy","Exclusive licensing approach"], a:"Vendor-agnostic approach"},
+{q:"A company wants to identify the most suitable business process for automation. Which activity should be performed first?", o:["Operational assessment","Software installation","Network configuration","Hardware replacement"], a:"Operational assessment"}
+];
+
+/* NEW 63 QUESTIONS — written from remaining slide content NOT covered in the original 80 above */
+const newQuestions = [
+{q:"What are the three flavors of RPA described in the foundations deck?", o:["Attended, Unattended, Intelligent Process Automation","Basic, Advanced, Cognitive","Manual, Semi-Automated, Full Automation","Cloud, Hybrid, On-Premises"], a:"Attended, Unattended, Intelligent Process Automation"},
+{q:"In the bank call center example of Attended RPA, what does the employee click to trigger the bot?", o:["'Verify Customer' hotkey","'Start Bot' button","'Login' icon","'Approve' switch"], a:"'Verify Customer' hotkey"},
+{q:"Unattended RPA bots execute workflows based on:", o:["Preset schedules or logic-driven triggers","Manual employee clicks only","Random timing","Customer phone calls"], a:"Preset schedules or logic-driven triggers"},
+{q:"According to a PEGA survey, the average bot development timeline spans:", o:["6 months","12 months","18 months","24 months"], a:"18 months"},
+{q:"According to the PEGA survey, what percentage of bots were deployed on schedule?", o:["9%","39%","69%","99%"], a:"39%"},
+{q:"RPA reduced an invoice processing task (500 manual entries) from 8 hours down to:", o:["1 hour","30 minutes","15 minutes","5 minutes"], a:"15 minutes"},
+{q:"A Forrester survey reported what efficiency increase from RPA?", o:["45%","60%","86%","100%"], a:"86%"},
+{q:"Why do traditional RPA bots fail in Citrix / virtualized environments?", o:["They cannot capture the underlying on-screen text","They require too much bandwidth","They lack internet access","They cannot log in with passwords"], a:"They cannot capture the underlying on-screen text"},
+{q:"According to Everest Group, KPMG, and Deloitte, internal RPA offers what cost advantage over traditional BPO?", o:["Up to 20%","Up to 45%","Up to 70%","Up to 90%"], a:"Up to 70%"},
+{q:"According to McKinsey Global Institute, white-collar workers spend what percentage of their time on manual tasks?", o:["30%","45%","60%","75%"], a:"60%"},
+{q:"McKinsey's analysis indicates RPA-like technologies could automate up to what percentage of current workforce activities?", o:["15%","30%","45%","60%"], a:"45%"},
+{q:"Forrester predicted that by 2025, software automation would eliminate what percentage of global jobs?", o:["3%","9%","15%","25%"], a:"9%"},
+{q:"According to the slides, inefficient processes are estimated to waste how much annually in the United States?", o:["$100 billion","$275 billion","$575 billion","$1 trillion"], a:"$575 billion"},
+{q:"On LinkedIn, RPA is ranked as which fastest-growing career category?", o:["1st","2nd","5th","10th"], a:"2nd"},
+{q:"The Helpshift report on consumer automation analyzed how many customer service tickets?", o:["7.5 million","25 million","75 million","150 million"], a:"75 million"},
+{q:"According to the Helpshift report, what percentage of millennials preferred engaging with automation?", o:["49%","55%","65%","80%"], a:"65%"},
+{q:"What percentage of consumers appreciated the 24/7 availability of automation tools?", o:["25%","49%","65%","90%"], a:"49%"},
+{q:"In the SBI Bank Loan Processing case study, how long did the manual process take before RPA?", o:["A few hours","2 to 3 days","1 week","1 month"], a:"2 to 3 days"},
+{q:"After RPA implementation, the SBI bank loan process takes approximately:", o:["1 to 2 minutes","10 to 20 minutes","1 to 2 hours","Half a day"], a:"10 to 20 minutes"},
+{q:"In the Genpact & Large Aerospace Firm case study, what productivity savings range was achieved?", o:["10%-20%","30%-50%","60%-80%","90%-100%"], a:"30%-50%"},
+{q:"Genpact's aerospace project had a projected 3-year ROI target of:", o:["2X","5X","8X","12X"], a:"8X"},
+{q:"In the Deloitte & Global Bank case study, how quickly was the first bot deployed?", o:["Two days","Six weeks","Six months","One year"], a:"Six weeks"},
+{q:"In the Deloitte case study, the RPA-automated workforce operated at what percentage of human cost?", o:["10%","30%","50%","75%"], a:"30%"},
+{q:"The Deloitte-led bank RPA initiative achieved estimated savings of how much over three years?", o:["$4M","$40M","$400M","$4B"], a:"$40M"},
+{q:"In the EY & Global Rental Car Company case study, the pilot program achieved a projected ROI of:", o:["100%","300%","900%","1500%"], a:"900%"},
+{q:"In the EY rental car case study, what 3-year value was realized from the pilot?", o:["€100k","€500k","€1.0M","€10M"], a:"€1.0M"},
+{q:"Which enterprise methodology focuses on strategic, holistic redesign of an entire business process?", o:["RPA","BPM","BPA","Neither"], a:"BPM"},
+{q:"Which enterprise methodology is described as orchestrating a complete, end-to-end workflow rather than isolated actions?", o:["RPA","BPM","BPA","BPO"], a:"BPA"},
+{q:"What does BPO primarily involve?", o:["Automating individual tasks with bots","Redesigning entire processes internally","Transferring execution of work to a third-party company, often offshore","Mapping customer value across the enterprise"], a:"Transferring execution of work to a third-party company, often offshore"},
+{q:"Which regulatory frameworks are specifically named as being supported by RPA's audit trail capabilities?", o:["ISO 9001, Six Sigma, Kaizen","GDPR, HIPAA, and Sarbanes-Oxley","PCI-DSS only","OSHA and EPA"], a:"GDPR, HIPAA, and Sarbanes-Oxley"},
+{q:"In the worked ROI example, how many Full-Time Equivalent (FTE) employees initially handled the invoicing process?", o:["Two","Four","Six","Ten"], a:"Four"},
+{q:"In the invoicing ROI scenario, what was each employee's hourly pay rate?", o:["$15/hour","$20/hour","$25/hour","$30/hour"], a:"$20/hour"},
+{q:"In the invoicing ROI scenario, the total annual manual labor cost was:", o:["$58,240","$108,160","$166,400","$246,400"], a:"$166,400"},
+{q:"In the invoicing ROI scenario, RPA reduced labor costs by what percentage?", o:["30%","45%","60%","80%"], a:"60%"},
+{q:"In the invoicing ROI scenario, what was the net financial return after subtracting the RPA system's O&M cost?", o:["$8,160","$28,160","$58,240","$108,160"], a:"$28,160"},
+{q:"According to the foundations deck, which ancient Greek god is cited as a mythological origin of automation?", o:["Zeus","Hephaestus","Apollo","Prometheus"], a:"Hephaestus"},
+{q:"What were the 'Automatones' crafted in Greek mythology, according to the slides?", o:["Flying chariots","Animate metal statues designed to perform tasks","Magical weapons","Underground tunnels"], a:"Animate metal statues designed to perform tasks"},
+{q:"Which of the following is NOT listed as a universally applicable RPA task across industries?", o:["Data Migration","Data Updates","Tracking & Alerts","Creative Strategy Design"], a:"Creative Strategy Design"},
+{q:"What does the acronym DMAIC stand for?", o:["Define, Measure, Analyze, Improve, Control","Design, Model, Assess, Innovate, Complete","Deploy, Monitor, Adjust, Integrate, Confirm","Define, Manage, Automate, Implement, Check"], a:"Define, Measure, Analyze, Improve, Control"},
+{q:"In the DMAIC framework, which phase quantifies current process performance and collects baseline data?", o:["Define","Measure","Analyze","Control"], a:"Measure"},
+{q:"In the DMAIC framework, which phase identifies and investigates root causes of defects and bottlenecks?", o:["Measure","Analyze","Improve","Control"], a:"Analyze"},
+{q:"In the DMAIC framework, which phase develops, implements, and verifies solutions to address root causes?", o:["Define","Analyze","Improve","Control"], a:"Improve"},
+{q:"In the DMAIC framework, which phase establishes long-term monitoring and standardization?", o:["Measure","Analyze","Improve","Control"], a:"Control"},
+{q:"Statistically, what does the term 'Six Sigma' represent?", o:["Six standard deviations from the mean on a normal curve","Six process steps","Six defect categories","Six quality inspectors"], a:"Six standard deviations from the mean on a normal curve"},
+{q:"In a normal distribution, approximately what percentage of data falls within the first standard deviation of the mean?", o:["50%","68.26%","95%","99.7%"], a:"68.26%"},
+{q:"Which Six Sigma proficiency belt acts as coaches/teachers responsible for culture change and implementation?", o:["Green Belt","Black Belt","Master Black Belt","Yellow Belt"], a:"Master Black Belt"},
+{q:"Which Six Sigma proficiency belt participates on project teams and manages smaller projects?", o:["White Belt","Green Belt","Black Belt","Master Black Belt"], a:"Green Belt"},
+{q:"Which Six Sigma proficiency belt has advanced expertise and functions as project leaders?", o:["Yellow Belt","Green Belt","Black Belt","Master Black Belt"], a:"Black Belt"},
+{q:"Which company formalized Six Sigma methods in the mid-1980s to improve its pocket pager business?", o:["General Electric","Toyota","Motorola","IBM"], a:"Motorola"},
+{q:"Which GE CEO became a high-profile advocate of Six Sigma?", o:["Jack Welch","Bill Gates","Steve Jobs","Warren Buffett"], a:"Jack Welch"},
+{q:"What is the correct formula for Defects Per Opportunity (DPO)?", o:["Total Opportunities ÷ Total Defects Observed","Total Defects Observed ÷ Total Opportunities","Total Defects × Total Opportunities","Total Opportunities − Total Defects"], a:"Total Defects Observed ÷ Total Opportunities"},
+{q:"Moving a process from a 3 Sigma level to a 4 Sigma level yields approximately what magnitude of quality gain?", o:["2X","5X","10X","100X"], a:"10X"},
+{q:"At a 3 Sigma level, a process produces approximately how many defects per million opportunities (DPMO)?", o:["3.4","6,210","66,807","100,000"], a:"66,807"},
+{q:"Which Lean 5S step involves removing needless clutter and processes?", o:["Sort (Seiri)","Straighten (Seiton)","Shine (Seiso)","Sustain (Shitsuke)"], a:"Sort (Seiri)"},
+{q:"Which Lean 5S step ensures daily cleanliness and identifies root causes of dirtiness?", o:["Sort (Seiri)","Shine (Seiso)","Standardize (Seiketsu)","Sustain (Shitsuke)"], a:"Shine (Seiso)"},
+{q:"Which Lean 5S step creates step-by-step processes with clear roles for maintaining a neat workplace?", o:["Sort (Seiri)","Shine (Seiso)","Standardize (Seiketsu)","Sustain (Shitsuke)"], a:"Standardize (Seiketsu)"},
+{q:"Which Lean 5S step involves upholding and maintaining established standards over time?", o:["Sort (Seiri)","Straighten (Seiton)","Standardize (Seiketsu)","Sustain (Shitsuke)"], a:"Sustain (Shitsuke)"},
+{q:"Which of the following is NOT one of the Seven Wastes of Lean?", o:["Motion","Transport","Innovation","Waiting"], a:"Innovation"},
+{q:"'Over-Processing' as a Lean waste refers to:", o:["Idle time caused by bottlenecks","Adding more value than the customer is willing to pay for","Excess materials draining capital","Errors that require rework"], a:"Adding more value than the customer is willing to pay for"},
+{q:"What analysis technique is used to brainstorm unintended consequences before making process changes?", o:["SWOT Analysis","Failure Mode and Effect Analysis (FMEA)","Root Cause Ladder","Gantt Charting"], a:"Failure Mode and Effect Analysis (FMEA)"},
+{q:"Which statistician is credited as a notable precursor to Lean through Total Quality Management (TQM)?", o:["W. Edwards Deming","Jim Womack","Taiichi Ohno","Jack Welch"], a:"W. Edwards Deming"},
+{q:"Which of the following is NOT one of the four core pillars of Total Quality Management (TQM) listed in the slides?", o:["Customer Focus","Continuous Improvement","Employee Involvement","Vendor Negotiation"], a:"Vendor Negotiation"},
+{q:"In Six Sigma leadership roles, who sets overall objectives and provides approvals, showing organizational buy-in?", o:["Executive","Champion","Process Owner","Green Belt"], a:"Executive"},
+{q:"In Six Sigma leadership roles, who manages operations, provides resources, and removes roadblocks across departments?", o:["Executive","Champion","Process Owner","Master Black Belt"], a:"Champion"}
+];
+
+/* ---------------- QUIZ ENGINE ---------------- */
+let quizPool = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuiz(){
+  const combined = originalQuestions.concat(newQuestions);
+  const shuffledOrder = shuffle(combined);
+  quizPool = shuffledOrder.map(item => ({
+    q: item.q,
+    correct: item.a,
+    options: shuffle(item.o)
+  }));
+  document.getElementById('qTotal').innerText = quizPool.length;
+}
+
+function startQuiz(){
+  buildQuiz();
+  currentIndex = 0;
+  score = 0;
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('endScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'block';
+  document.getElementById('scoreNow').innerText = score;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  answered = false;
+  const item = quizPool[currentIndex];
+  document.getElementById('qNum').innerText = currentIndex + 1;
+  document.getElementById('qText').innerText = item.q;
+  document.getElementById('feedbackBox').className = 'feedback';
+  document.getElementById('feedbackBox').innerText = '';
+  document.getElementById('nextBtn').classList.remove('show');
+
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  item.options.forEach((optText, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="letter">${letters[idx]}</span><span>${optText}</span>`;
+    btn.onclick = () => selectOption(btn, optText, item.correct);
+    box.appendChild(btn);
+  });
+
+  const pct = ((currentIndex) / quizPool.length) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function selectOption(btn, chosen, correct){
+  if(answered) return;
+  answered = true;
+  const allBtns = document.querySelectorAll('.opt-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('feedbackBox');
+  fb.classList.add('show');
+
+  if(chosen === correct){
+    btn.classList.add('correct');
+    score++;
+    document.getElementById('scoreNow').innerText = score;
+    fb.classList.add('right');
+    fb.innerText = '✅ Correct!';
+  } else {
+    btn.classList.add('wrong');
+    fb.classList.add('wrong');
+    fb.innerText = '❌ Incorrect. Correct answer: ' + correct;
+    allBtns.forEach(b => {
+      if(b.innerText.includes(correct)) b.classList.add('correct');
+    });
+  }
+  document.getElementById('nextBtn').classList.add('show');
+}
+
+function nextQuestion(){
+  currentIndex++;
+  if(currentIndex >= quizPool.length){
+    finishQuiz();
+  } else {
+    renderQuestion();
+  }
+}
+
+function finishQuiz(){
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('endScreen').style.display = 'block';
+  document.getElementById('progressBar').style.width = '100%';
+  document.getElementById('finalScore').innerText = score;
+  const pct = Math.round((score / quizPool.length) * 100);
+  let msg = '';
+  if(pct >= 90) msg = `Outstanding! ${pct}% — you know this material cold. 🏆`;
+  else if(pct >= 75) msg = `Great job! ${pct}% — very solid understanding. 👏`;
+  else if(pct >= 50) msg = `${pct}% — good start, review the Study Guide and try again.`;
+  else msg = `${pct}% — head back to the Study Guide and retake the quiz.`;
+  document.getElementById('finalMsg').innerText = msg;
+}
+</script>
+</body>
+</html>
